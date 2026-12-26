@@ -130,6 +130,7 @@ export const clients = [
   { name: "JSW", logo: "/clients/jsw.png" },
 ];
 
+
 export const fleetGroups = [
   { name: "24 Mtrs Truck Mounted Articulated Boom Lift", category: "Lifts & Access", make: "CNS/PALFINGER", capacity: "24 Mtrs", image_file: "product_.png", description: "RV Infrastructural Private Limited offers a 24 metres Truck Mounted Boom Lift designed for efficient aerial access in construction, industrial maintenance, and infrastructure projects." },
   { name: "30 Mtrs Truck Mounted Telescopic Boom Lift", category: "Lifts & Access", make: "CNS/PALFINGER", capacity: "30 Mtrs", image_file: "product_2_2.png", description: "RV Infrastructural Private Limited offers the 30 Mtrs Truck Mounted Telescopic Boom Lift, Model CR30, designed for elevated access in construction, industrial maintenance, and infrastructure projects." },
