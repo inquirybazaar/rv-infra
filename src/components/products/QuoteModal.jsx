@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Send, X } from "lucide-react";
+import { submitQuote } from "@/lib/submitQuote";
 
 const ROYAL_RED = "#B3112B";
 const ROYAL_RED_DARK = "#7A0B1E";
@@ -52,6 +53,13 @@ export default function QuoteModal({ open, onClose, product = "" }) {
     }
   }, [open, product]);
 
+  // auto-close shortly after a successful submission
+  useEffect(() => {
+    if (!open || !sent) return;
+    const t = setTimeout(onClose, 2000);
+    return () => clearTimeout(t);
+  }, [open, sent, onClose]);
+
   // esc to close + lock body scroll
   useEffect(() => {
     if (!open) return;
@@ -69,18 +77,14 @@ export default function QuoteModal({ open, onClose, product = "" }) {
 
   const submit = async (e) => {
     e.preventDefault();
+    if (sending) return;
     setSending(true);
     setError("");
     try {
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error("Request failed");
+      await submitQuote({ ...form, place: form.location });
       setSent(true);
-    } catch {
-      setError("Something went wrong. Please try again or call us directly.");
+    } catch (err) {
+      setError(err.message);
     } finally {
       setSending(false);
     }
@@ -153,10 +157,10 @@ export default function QuoteModal({ open, onClose, product = "" }) {
                     className="mx-auto h-12 w-12"
                     style={{ color: YELLOW }}
                   />
-                  <h3 className="mt-4 text-xl font-bold text-white">
+                  <h3 className="mt-4 text-xl font-bold text-[#0F1B2B]">
                     Thank you, {form.name.split(" ")[0] || "we've got it"}!
                   </h3>
-                  <p className="mx-auto mt-2 max-w-sm text-sm text-slate-300">
+                  <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600">
                     Your request has been received. We will contact you shortly
                     with a quotation.
                   </p>

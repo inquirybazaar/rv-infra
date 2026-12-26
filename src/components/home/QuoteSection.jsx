@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Reveal from  "@/components/Reveal";
 import { fleetGroups, company } from "@/data/site";
+import { submitQuote } from "@/lib/submitQuote";
 
 const Q_GOLD = "#F5B100";
 
@@ -35,12 +36,26 @@ const qInput =
 
 export function QuoteSection() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    console.log(data);
-    setSent(true);
+    if (sending) return;
+    const formEl = e.currentTarget;
+    const d = Object.fromEntries(new FormData(formEl));
+    setSending(true);
+    setError("");
+    setSent(false);
+    try {
+      await submitQuote({ ...d, place: d.location, product: d.equipment, message: d.details });
+      setSent(true);
+      formEl.reset();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSending(false);
+    }
   };
 
   const contacts = [
@@ -205,10 +220,11 @@ export function QuoteSection() {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="group/btn inline-flex items-center gap-3 rounded-lg px-8 py-3 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:brightness-105"
+                  disabled={sending}
+                  className="group/btn inline-flex items-center gap-3 rounded-lg px-8 py-3 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-60"
                   style={{ background: "#7f0b18" }}
                 >
-                  Submit Request
+                  {sending ? "Sending…" : "Submit Request"}
                   <ArrowRight
                     size={18}
                     strokeWidth={2.2}
@@ -219,6 +235,11 @@ export function QuoteSection() {
                   <span className="ml-4 text-sm font-medium text-emerald-600">
                     Thanks! We&apos;ll contact you shortly.
                   </span>
+                )}
+                {error && (
+                  <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+                    {error}
+                  </p>
                 )}
               </div>
             </form>
