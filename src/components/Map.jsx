@@ -24,7 +24,7 @@ export default function LocationMap({
       <CTABanner
             name="construction equipment"
             onQuote={() => openQuote("")}
-            waHref="https://wa.me/919811017313"
+            waHref="https://wa.me/+919999117313"
           />
     )}
     <QuoteModal open={quote.open} onClose={closeQuote} product={quote.product} /> 

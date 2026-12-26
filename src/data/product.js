@@ -332,6 +332,56 @@ const productContentBySlug = {
       },
     ],
   },
+   "24mtr-truck-mounted-boom-lift": {
+    description:
+      "RV Infrastructural Private Limited offers a 24mtr Truck Mounted Boom Lift designed for elevated access requirements in construction, infrastructure, industrial maintenance, and commercial projects. This 24 metre truck mounted boom lift is suitable for reaching elevated work areas for installation, inspection, repair, and maintenance activities. The diesel-powered boom lift is designed for suitable outdoor applications where reliable equipment operation is required. Our Truck Mounted Boom Lift services are available across India, helping customers access aerial work solutions in different project locations. Service arrangements are handled offline, allowing customers to coordinate equipment requirements, availability, and project details directly with the company.",
+    highlight:
+      "This 24 metre truck mounted boom lift is suitable for reaching elevated work areas for installation, inspection, repair, and maintenance activities.",
+    features: [
+      {
+        title: "24 Metre Working Height Category",
+        desc: "The 24m Truck Mounted Boom Lift is designed for elevated access applications across various industries.",
+      },
+      {
+        title: "Truck Mounted Configuration",
+        desc: "Its vehicle-mounted design supports transportation between compatible job sites.",
+      },
+      {
+        title: "Diesel Power Source",
+        desc: "The diesel-powered system is suitable for appropriate outdoor working environments and project requirements.",
+      },
+      {
+        title: "Versatile Applications",
+        desc: "This truck mounted aerial lift can support construction, building maintenance, infrastructure work, and industrial servicing.",
+      },
+      {
+        title: "Pan India Service Coverage",
+        desc: "Customers across India can contact RV Infrastructural Private Limited to discuss equipment availability and service arrangements.",
+      },
+    ],
+    applications: [
+      {
+        title: "Construction Projects",
+        desc: "Suitable for elevated installation, building repairs, painting, and construction-related maintenance.",
+      },
+      {
+        title: "Building and Facility Maintenance",
+        desc: "Helps with exterior maintenance, façade work, and servicing of elevated building components.",
+      },
+      {
+        title: "Electrical and Streetlight Maintenance",
+        desc: "Can support streetlight servicing and suitable utility work when operated under applicable safety requirements.",
+      },
+      {
+        title: "Infrastructure Development",
+        desc: "Useful for road infrastructure, elevated signage, and maintenance of suitable public and commercial structures.",
+      },
+      {
+        title: "Industrial Applications",
+        desc: "Supports elevated equipment inspections, facility repairs, and maintenance operations at suitable industrial sites.",
+      },
+    ],
+  },
   "truck-boom-lift-rental": {
     description:
       "RV Infrastructural Private Limited offers truck boom lift rental solutions for construction, infrastructure, and elevated maintenance projects requiring temporary aerial access equipment. The truck mounted boom lift rental service is suitable for projects requiring access to elevated work areas within the specified 6–10 metre working height range. The rental equipment has a stated maximum load capacity of 150 kg for personnel and tools, subject to the manufacturer's rated platform limits. Installation support is provided according to the rental arrangement and site requirements to help prepare the equipment for operation. The truck mounted boom lift offers mobility between compatible job sites, making it suitable for construction and maintenance applications.",
@@ -432,56 +482,7 @@ const productContentBySlug = {
       },
     ],
   },
-  "24mtr-truck-mounted-boom-lift": {
-    description:
-      "RV Infrastructural Private Limited offers a 24mtr Truck Mounted Boom Lift designed for elevated access requirements in construction, infrastructure, industrial maintenance, and commercial projects. This 24 metre truck mounted boom lift is suitable for reaching elevated work areas for installation, inspection, repair, and maintenance activities. The diesel-powered boom lift is designed for suitable outdoor applications where reliable equipment operation is required. Our Truck Mounted Boom Lift services are available across India, helping customers access aerial work solutions in different project locations. Service arrangements are handled offline, allowing customers to coordinate equipment requirements, availability, and project details directly with the company.",
-    highlight:
-      "This 24 metre truck mounted boom lift is suitable for reaching elevated work areas for installation, inspection, repair, and maintenance activities.",
-    features: [
-      {
-        title: "24 Metre Working Height Category",
-        desc: "The 24m Truck Mounted Boom Lift is designed for elevated access applications across various industries.",
-      },
-      {
-        title: "Truck Mounted Configuration",
-        desc: "Its vehicle-mounted design supports transportation between compatible job sites.",
-      },
-      {
-        title: "Diesel Power Source",
-        desc: "The diesel-powered system is suitable for appropriate outdoor working environments and project requirements.",
-      },
-      {
-        title: "Versatile Applications",
-        desc: "This truck mounted aerial lift can support construction, building maintenance, infrastructure work, and industrial servicing.",
-      },
-      {
-        title: "Pan India Service Coverage",
-        desc: "Customers across India can contact RV Infrastructural Private Limited to discuss equipment availability and service arrangements.",
-      },
-    ],
-    applications: [
-      {
-        title: "Construction Projects",
-        desc: "Suitable for elevated installation, building repairs, painting, and construction-related maintenance.",
-      },
-      {
-        title: "Building and Facility Maintenance",
-        desc: "Helps with exterior maintenance, façade work, and servicing of elevated building components.",
-      },
-      {
-        title: "Electrical and Streetlight Maintenance",
-        desc: "Can support streetlight servicing and suitable utility work when operated under applicable safety requirements.",
-      },
-      {
-        title: "Infrastructure Development",
-        desc: "Useful for road infrastructure, elevated signage, and maintenance of suitable public and commercial structures.",
-      },
-      {
-        title: "Industrial Applications",
-        desc: "Supports elevated equipment inspections, facility repairs, and maintenance operations at suitable industrial sites.",
-      },
-    ],
-  },
+ 
   "truck-mounted-cherry-picker-lift": {
     description:
       "The Truck Mounted Cherry Picker Lift is designed to provide elevated access for industrial, commercial, and infrastructure projects requiring efficient working-at-height solutions. With a maximum working height of 30 metres and a stated platform height of 80 feet, this cherry picker boom lift is suitable for a wide range of elevated maintenance and installation activities. The combined articulated and telescopic boom configuration supports flexible positioning and access to elevated work areas around suitable obstacles. With a specified load capacity of 400 kg and a platform size of 1.2 × 0.8 metres, the lift is designed to accommodate personnel and tools within the manufacturer's approved operating limits. The diesel-powered, truck-mounted configuration supports mobility between suitable job sites and is suited to industrial maintenance, streetlight servicing, façade work, and other aerial access applications.",
