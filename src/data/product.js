@@ -29,7 +29,7 @@ const galleryBySlug = {
     "/product_3_1.png",
   ],
   "crawler-crane":[
-    "/newimag.webp",
+   
     "/newimage2.webp"
   ]
 };
