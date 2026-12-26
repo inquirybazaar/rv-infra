@@ -81,7 +81,7 @@ export const productSeo = {
     description:
       "Explore truck mounted cherry picker lifts for industrial maintenance, streetlight servicing, facade work, and other elevated access applications.",
   },
-  "crawler-crane-50-250-ton-free-fall-type": {
+  "crawler-crane": {
   title:
     "Crawler Crane 50–250 Ton (Free Fall Type) | RV Infrastructural",
 

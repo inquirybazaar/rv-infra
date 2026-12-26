@@ -28,7 +28,7 @@ const galleryBySlug = {
     "/product_3_3.png",
     "/product_3_1.png",
   ],
-  "crawler-crane-50-250-ton-free-fall-type":[
+  "crawler-crane":[
     "/newimag.webp",
     "/newimage2.webp"
   ]
@@ -537,7 +537,7 @@ const productContentBySlug = {
       },
     ],
   },
-  "crawler-crane-50-to-250-ton-free-fall-type": {
+  "crawler-crane": {
   description:
     "RV Infrastructural Private Limited offers 50 Ton to 250 Ton Crawler Cranes (Free Fall Type) designed for heavy-duty lifting operations, diaphragm wall (D-Wall) construction, piling work, foundation engineering, and large-scale infrastructure projects. These crawler cranes are engineered to handle demanding construction activities that require reliable lifting performance, stability, and operational efficiency.The Free Fall Type Crawler Crane is specially suitable for Diaphragm Wall (D-Wall) and Piling Applications, where controlled free-fall operations are required for specific construction processes. Its crawler-mounted undercarriage provides stable movement and positioning on suitable construction sites, while its heavy lifting capacity supports various foundation and infrastructure operations.",
 
