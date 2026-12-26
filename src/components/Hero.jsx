@@ -12,7 +12,7 @@ import {
 import Counter from "./Counter";
 import { stats } from "@/data/site";
 
-const statIcons = [Calendar, Boxes, Users, IndianRupee];
+const statIcons = [Calendar, Boxes, Users];
 
 const slides = [
   {
@@ -209,7 +209,7 @@ export default function Hero() {
 
       {/* Stats bar */}
       <div className="relative z-10 border-t border-white/10 bg-navy/60 backdrop-blur">
-        <div className="mx-auto grid w-[92%] max-w-[1400px] grid-cols-2 gap-4 py-4 lg:w-[90%] lg:grid-cols-4">
+        <div className="mx-auto grid w-[92%] max-w-[1400px] grid-cols-2 gap-4 py-4 lg:w-[90%] md:grid-cols-3 place-items-center">
           {stats.map((s, i) => {
             const I = statIcons[i];
             return (
@@ -219,7 +219,7 @@ export default function Hero() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="flex items-center gap-4 last:border-0 lg:border-r lg:border-white/10"
+                className="flex items-center gap-4 last:border-0  lg:border-white/10"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand/50 text-brand">
                   <I size={18} />

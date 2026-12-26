@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -20,6 +21,7 @@ import {
 
 import LottieIcon from "@/components/LottieIcon";
 import CraneFallback from "@/components/CraneFallback";
+import QuoteModal from "@/components/products/QuoteModal";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -47,10 +49,11 @@ export default function PageHeader({
   parents = [],
   features = DEFAULT_FEATURES,
   ctaLabel = "Contact Us",
-  ctaHref = "/contact",
-  phone = "+91 9870173713",
+  phone = "+91 9811017313",
 }) {
   const reduce = useReducedMotion();
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const closeQuote = useCallback(() => setQuoteOpen(false), []);
 
   // Mouse parallax on the illustration
   const mx = useMotionValue(0);
@@ -87,6 +90,7 @@ export default function PageHeader({
   });
 
   return (
+    <>
     <section
       onMouseMove={onMove}
       className="relative isolate overflow-hidden lg:min-h-[500px]"
@@ -203,8 +207,9 @@ export default function PageHeader({
 
           {/* Actions */}
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link
-              href={ctaHref}
+            <button
+              type="button"
+              onClick={() => setQuoteOpen(true)}
               className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-md bg-[#7f0b18] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#e0a010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f1f3d]"
             >
               <span className="relative z-10">{ctaLabel}</span>
@@ -217,7 +222,7 @@ export default function PageHeader({
                   transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 3.2, ease: "easeInOut" }}
                 />
               )}
-            </Link>
+            </button>
 
             {phone && (
               <a
@@ -328,5 +333,7 @@ export default function PageHeader({
       {/* Mobile: navy base with gold line */}
       <div aria-hidden="true" className="h-2.5 border-t-2 border-[#f2b01c] bg-[#0f1f3d] lg:hidden" />
     </section>
+    <QuoteModal open={quoteOpen} onClose={closeQuote} />
+    </>
   );
 }

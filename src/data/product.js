@@ -28,6 +28,10 @@ const galleryBySlug = {
     "/product_3_3.png",
     "/product_3_1.png",
   ],
+  "crawler-crane-50-250-ton-free-fall-type":[
+    "/newimag.webp",
+    "/newimage2.webp"
+  ]
 };
 
 // Exact content from RV Infra Product Content.docx — do not alter
@@ -533,6 +537,59 @@ const productContentBySlug = {
       },
     ],
   },
+  "crawler-crane-50-to-250-ton-free-fall-type": {
+  description:
+    "RV Infrastructural Private Limited offers 50 Ton to 250 Ton Crawler Cranes (Free Fall Type) designed for heavy-duty lifting operations, diaphragm wall (D-Wall) construction, piling work, foundation engineering, and large-scale infrastructure projects. These crawler cranes are engineered to handle demanding construction activities that require reliable lifting performance, stability, and operational efficiency.The Free Fall Type Crawler Crane is specially suitable for Diaphragm Wall (D-Wall) and Piling Applications, where controlled free-fall operations are required for specific construction processes. Its crawler-mounted undercarriage provides stable movement and positioning on suitable construction sites, while its heavy lifting capacity supports various foundation and infrastructure operations.",
+
+  highlight:
+    "Available in lifting capacities from 50 Ton to 250 Ton, Free Fall Type Crawler Cranes are specially suited for diaphragm wall construction, piling work, and heavy-duty foundation engineering projects.",
+
+features: [
+  {
+    title: "High Lifting Capacity",
+    desc: "Available in 50 Ton to 250 Ton capacities to meet different heavy-duty lifting and construction requirements.",
+  },
+  {
+    title: "Free Fall Mechanism",
+    desc: "Equipped with a free-fall operation system, specially suitable for diaphragm wall (D-Wall) grab operations and foundation construction work.",
+  },
+  {
+    title: "Suitable for D-Wall Construction",
+    desc: "Designed to support diaphragm wall construction activities requiring free-fall functionality.",
+  },
+  {
+    title: "Efficient Piling Operations",
+    desc: "Suitable for piling and deep foundation applications involving heavy-duty construction equipment.",
+  },
+  {
+    title: "Stable Crawler Track System",
+    desc: "Features a crawler-mounted undercarriage that provides stability and mobility on suitable construction sites.",
+  },
+],
+
+ applications: [
+  {
+    title: "Diaphragm Wall (D-Wall) Construction",
+    desc: "Used for D-Wall excavation operations with compatible free-fall grab systems in underground construction and foundation projects.",
+  },
+  {
+    title: "Piling Work",
+    desc: "Suitable for piling operations and foundation construction activities requiring heavy-duty lifting equipment.",
+  },
+  {
+    title: "Deep Foundation Engineering",
+    desc: "Used in deep foundation projects for handling heavy construction equipment and supporting foundation-related operations.",
+  },
+  {
+    title: "Infrastructure Projects",
+    desc: "Suitable for bridges, highways, metro rail projects, tunnels, and large-scale infrastructure developments.",
+  },
+  {
+    title: "Basement Construction",
+    desc: "Used in basement excavation and underground structural construction projects, including diaphragm wall applications.",
+  },
+],
+},
 };
 
 export const products = fleetGroups.map((g) => {

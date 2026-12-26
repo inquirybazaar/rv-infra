@@ -81,6 +81,14 @@ export const productSeo = {
     description:
       "Explore truck mounted cherry picker lifts for industrial maintenance, streetlight servicing, facade work, and other elevated access applications.",
   },
+  "crawler-crane-50-250-ton-free-fall-type": {
+  title:
+    "Crawler Crane 50–250 Ton (Free Fall Type) | RV Infrastructural",
+
+  description:
+    "Explore 50–250 Ton Free Fall Type Crawler Cranes for D-Wall construction, piling work and deep foundation projects. Contact RV Infrastructural.",
+}
+
 };
 
 // Builds a Next.js metadata object (title, description, Open Graph, Twitter) from an entry.

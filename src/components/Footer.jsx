@@ -30,6 +30,7 @@ const categories = [
   { label: "24 Mtrs Articulated Boom Lift", href: "/products/24-mtrs-truck-mounted-articulated-boom-lift", Icon: Construction },
   { label: "30 Mtrs Telescopic Boom Lift", href: "/products/30-mtrs-truck-mounted-telescopic-boom-lift", Icon: Truck },
   { label: "35 Mtrs Telescopic Boom Lift", href: "/products/35-mtrs-truck-mounted-telescopic-boom-lift", Icon: Truck },
+  { label: "Crawler Crane 50 To 250 Ton Free Fall Type", href: "/products/crawler-crane-50-to-250-ton-free-fall-type", Icon: Truck },
   { label: "Skilled Operators", href: "/contact", Icon: HardHat },
 ];
 

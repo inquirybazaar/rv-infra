@@ -1,18 +1,9 @@
 import BgHeader from "@/components/BgHeader";
 import LocationMap from "@/components/Map";
-import Reveal from "@/components/Reveal";
-import { company } from "@/data/site";
 import { pageSeo, buildMetadata } from "@/data/seo";
 import { HardHat } from "lucide-react";
 
 export const metadata = buildMetadata(pageSeo.about);
-
-const facts = [
-  ["Incorporated", company.incorporated],
-  ["Certification", company.iso],
-  ["FY 2025-26 Turnover", company.turnover],
-  ["FY 2026-27 Target", company.target],
-];
 
 const stats = [
   { value: "1999", label: "Established in New Delhi" },
@@ -223,22 +214,6 @@ function TargetIcon() {
     </svg>
   );
 }
-
-function initials(name) {
-  return name
-    .replace(/[^A-Za-z& ]/g, "")
-    .split(" ")
-    .filter((w) => w && w !== "&")
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-}
-
-const hazard = {
-  backgroundImage:
-    "repeating-linear-gradient(-45deg, transparent 0 10px, currentColor 10px 20px)",
-};
 
 function SectionHeading({ eyebrow, title, align = "left", tone = "dark" }) {
   const dark = tone === "dark";
@@ -660,15 +635,15 @@ export default function About() {
         </dl>
       </section>
 
-      {/* Intro + spec plate */}
-      <section className="mx-auto grid w-[80%] items-start gap-14 py-20 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-20 lg:py-24">
+      {/* Intro */}
+      <section className="mx-auto w-[80%] py-20 lg:py-24">
         <div className="text-slate-700">
           <SectionHeading
             eyebrow="Who we are"
             title="Heavy equipment rental, built on trust since 1999"
           />
 
-          <div className="mt-8 max-w-[65ch] space-y-5 leading-7">
+          <div className="mt-8 max-w-full space-y-5 leading-7">
             <p className="text-lg leading-8">
               Established in 1999 in New Delhi, RV Infrastructural Private Limited provides
               reliable heavy equipment rental solutions for construction, infrastructure, and
@@ -685,7 +660,7 @@ export default function About() {
             </p>
           </div>
 
-          <ul className="mt-6 grid max-w-3xl gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid max-w-6xl gap-x-8 sm:grid-cols-2 md:grid-cols-4">
             {equipment.map((e) => (
               <li
                 key={e}
@@ -697,7 +672,7 @@ export default function About() {
             ))}
           </ul>
 
-          <p className="mt-8 max-w-[65ch] leading-7">
+          <p className="mt-8 max-w-full leading-7">
             Backed by decades of industry experience, RV Infrastructural is committed to
             delivering efficient equipment rental services, responsive support, and practical
             solutions for projects of different scales.
@@ -707,47 +682,6 @@ export default function About() {
             Our mission is to provide dependable truck mounted boom lifts and heavy equipment
             solutions that help build India&apos;s infrastructure safely and efficiently.
           </blockquote>
-        </div>
-
-        {/* Spec plate: wrapper stretches the full row so the sticky child has room to travel */}
-        <div className="lg:self-stretch">
-          <div className="lg:sticky lg:top-24">
-            <Reveal x={40} y={0}>
-              <aside
-                aria-label="Company at a glance"
-                className="h-fit border-2 border-navy bg-white"
-              >
-                <div className="h-3 bg-brand text-navy" style={hazard} aria-hidden />
-                <h3 className="bg-navy px-6 py-3 text-lg font-bold text-white">
-                  Company at a glance
-                </h3>
-                <dl className="px-6 pt-2">
-                  {facts.map(([k, v]) => (
-                    <div
-                      key={k}
-                      className="grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-slate-200 py-3 text-sm"
-                    >
-                      <dt className="text-slate-600">{k}</dt>
-                      <dd className="text-right font-semibold text-navy">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <div className="px-6 pb-6 pt-4">
-                  <p className="text-sm text-slate-600">Directors</p>
-                  <ul className="mt-3 space-y-2">
-                    {company.directors.map((d) => (
-                      <li key={d} className="flex items-center gap-3 text-sm font-medium text-navy">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-brand text-xs font-bold text-navy">
-                          {initials(d)}
-                        </span>
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </aside>
-            </Reveal>
-          </div>
         </div>
       </section>
 

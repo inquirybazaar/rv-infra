@@ -33,7 +33,7 @@ export const stats = [
   { value: 25, suffix: "+", label: "Years of Experience", note: "Since 1999" },
   { value: 100, suffix: "+", label: "Equipment Units", note: "In our fleet" },
   { value: 45, suffix: "+", label: "Esteemed Clients", note: "Across India" },
-  { value: 27.21, decimals: 2, prefix: "₹", suffix: " Cr", label: "FY 2025-26 Turnover", note: "Year ended Mar 2026" },
+  // { value: 27.21, decimals: 2, prefix: "₹", suffix: " Cr", label: "FY 2025-26 Turnover", note: "Year ended Mar 2026" },
 ];
 
 
@@ -142,6 +142,8 @@ export const fleetGroups = [
   { name: "Truck Mounted Sky Lift", category: "Lifts & Access", make: "CNS/PALFINGER", capacity: "10-28 Mtrs", image_file: "product_5_1_.png", description: "RV Infrastructural Private Limited offers Truck Mounted Sky Lift solutions designed for elevated access in maintenance, construction, and infrastructure projects." },
   { name: "Truck Mounted Cherry Picker Lift", category: "Lifts & Access", make: "Century Crane", capacity: "30 Mtrs", image_file: "product_10_1_.png", description: "The Truck Mounted Cherry Picker Lift is designed to provide elevated access for industrial, commercial, and infrastructure projects requiring efficient working-at-height solutions." },
   { name: "Mild Steel Hydraulic Truck Mounted Man Lift", category: "Lifts & Access", make: "Lift and Reach", capacity: "0-20 Feet", image_file: "product_8_1.png", description: "The Mild Steel Hydraulic Truck Mounted Man Lift is designed to provide elevated access for construction, industrial maintenance, and infrastructure projects." },
+  { name: "Crawler Crane 50 To 250 Ton Free Fall Type", category: "Lifts & Access", make: "Lift and Reach", capacity: "0-20 Feet", image_file: "newimag.webp", description: "The Mild Steel Hydraulic Truck Mounted Man Lift is designed to provide elevated access for construction, industrial maintenance, and infrastructure projects." },
+
 ];
 
 export const featuredProducts = [
