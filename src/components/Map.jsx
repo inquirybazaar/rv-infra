@@ -5,7 +5,7 @@ import CTABanner from "./CTABanner"
 import QuoteModal from "./products/QuoteModal" 
 
 export default function LocationMap({
-  address = "GALI NO-1, 41-B, BHAGAT VIHAR, KARAWAL NAGAR, New Delhi, Delhi, 110094",
+  address = "411, GD-ITL Northex Tower, A-9, Netaji Subhash Place, Pitampura, Delhi - 110034",
   title = "Rackwell Steel location",
   zoom = 15,
   height = 450,
