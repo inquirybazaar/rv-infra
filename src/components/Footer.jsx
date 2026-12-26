@@ -225,21 +225,7 @@ export default function Footer() {
                 </a>
               </p>
             </div>
-            <div className="mt-4 flex gap-3">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href="#"
-                  aria-label={s.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-white transition-transform hover:-translate-y-0.5"
-                  style={{ background: s.bg }}
-                >
-                  <SocialGlyph glyph={s.glyph} />
-                </a>
-              ))}
-            </div>
+          
           </div>
         </div>
       </div>
