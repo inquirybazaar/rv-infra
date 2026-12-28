@@ -44,15 +44,6 @@ export function WhyChoose() {
         />
       </div>
 
-      <div className="h-44 lg:hidden">
-        <ImageSlot
-          src="/newimag.webp"
-          alt="RV crane at sunset"
-          icon="Construction"
-          className="h-full w-full object-cover"
-        />
-      </div>
-
       <div className="relative grid gap-8 px-5 py-10 lg:min-h-[510px] lg:grid-cols-[47%_29%_24%] lg:gap-0 lg:px-0 lg:py-0">
         <div className="hidden lg:block" />
 
