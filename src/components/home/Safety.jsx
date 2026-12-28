@@ -19,28 +19,28 @@ const SAFETY_CARDS = [
     text: "Routine equipment inspections and preventive maintenance help ensure reliable performance and safer operations.",
     icon: ClipboardCheck,
     image: "/industries/ind_1.png",
-    href: "/safety#inspection",
+    href: "/products",
   },
   {
     title: "Skilled Operators",
     text: "Experienced operators and technicians support safe handling of cranes, boom lifts, and construction equipment.",
     icon: HardHat,
     image: "/images/safety.jpg",
-    href: "/safety#operators",
+    href: "/products",
   },
   {
     title: "Site Risk Assessment",
     text: "Site evaluations help identify potential hazards and implement appropriate safety measures before operations begin.",
     icon: ShieldCheck,
     image: "/images/rv_hero.png",
-    href: "/safety#risk",
+    href: "/products",
   },
   {
     title: "Compliance with Industry Standards",
     text: "We emphasize applicable safety regulations, equipment operating procedures, and industry best practices across project sites.",
     icon: BadgeCheck,
     image: "/industries/ind_3.png",
-    href: "/safety#compliance",
+    href: "/products",
   },
 ];
 
@@ -121,8 +121,8 @@ export function Safety() {
               At RV Infrastructural Private Limited, we prioritize safety in every construction and infrastructure project. Through regular equipment inspections, trained operators, and site risk assessments, we support safe and reliable crane and aerial lift operations across India.
             </p>
 
-            <Link
-              href="/safety"
+            {/* <Link
+              href="/about"
               className="group/btn mt-4 inline-flex items-center gap-3 rounded-full border-2 bg-transparent px-5 py-2 text-sm font-semibold transition hover:bg-[#F5A524]/10"
               style={{ borderColor: SAFETY_GOLD, color: GOLD_TEXT }}
             >
@@ -131,7 +131,7 @@ export function Safety() {
                 size={16}
                 className="transition-transform duration-300 group-hover/btn:translate-x-1"
               />
-            </Link>
+            </Link> */}
           </div>
         </Reveal>
 

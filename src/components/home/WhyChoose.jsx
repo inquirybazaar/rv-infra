@@ -11,7 +11,7 @@ const NOTCH = "polygon(0 0, 93% 0, 75% 43%, 100% 100%, 0 100%)";
 
 const whyStats = [
   { icon: Construction, value: "25+", label: "Years of\nExperience" },
-  { icon: HardHat, value: "500+", label: "Projects\nCompleted" },
+  { icon: HardHat, value: "100+", label: "Projects\nCompleted" },
   { icon: Users, value: "100+", label: "Skilled\nProfessionals" },
 ];
 
@@ -56,7 +56,6 @@ export function WhyChoose() {
       <div className="relative grid gap-8 px-5 py-10 lg:min-h-[510px] lg:grid-cols-[47%_29%_24%] lg:gap-0 lg:px-0 lg:py-0">
         <div className="hidden lg:block" />
 
-        {/* centre column */}
         <Reveal>
           <div className="flex h-full flex-col justify-center lg:py-10 lg:pr-6">
             <div className="flex items-center gap-3">

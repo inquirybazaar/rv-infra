@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Phone,
   Mail,
@@ -8,6 +8,7 @@ import {
   Building2,
   Anchor,
   ChevronDown,
+  Check,
   FileText,
   ArrowRight,
 } from "lucide-react";
@@ -34,10 +35,142 @@ function QField({ label, icon: IconCmp, children }) {
 const qInput =
   "w-full min-w-0 bg-transparent text-[12.5px] text-slate-800 outline-none placeholder:text-slate-400";
 
+function QSelect({ label, icon: IconCmp, name, placeholder, options, value, onChange }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const listRef = useRef(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (open) listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
+
+  const openList = () => {
+    setActive(Math.max(options.indexOf(value), 0));
+    setOpen(true);
+  };
+
+  const choose = (option) => {
+    onChange(option);
+    setOpen(false);
+  };
+
+  const handleKeyDown = (e) => {
+    if (!open) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        openList();
+      }
+      return;
+    }
+    if (e.key === "Tab") return setOpen(false);
+
+    const last = options.length - 1;
+    const actions = {
+      ArrowDown: () => setActive((i) => Math.min(i + 1, last)),
+      ArrowUp: () => setActive((i) => Math.max(i - 1, 0)),
+      Home: () => setActive(0),
+      End: () => setActive(last),
+      Enter: () => choose(options[active]),
+      " ": () => choose(options[active]),
+      Escape: () => setOpen(false),
+    };
+    if (actions[e.key]) {
+      e.preventDefault();
+      actions[e.key]();
+    }
+  };
+
+  return (
+    <div className="relative">
+      <span
+        id={`${id}-label`}
+        className="mb-1 block text-[13px] font-semibold text-[#0F1B2B]"
+      >
+        {label}
+      </span>
+
+      {value && <input type="hidden" name={name} value={value} />}
+
+      <button
+        type="button"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-list`}
+        aria-labelledby={`${id}-label`}
+        aria-activedescendant={open ? `${id}-${active}` : undefined}
+        onClick={(e) => {
+          e.currentTarget.focus(); // Safari doesn't focus buttons on click
+          if (open) setOpen(false);
+          else openList();
+        }}
+        onKeyDown={handleKeyDown}
+        onBlur={() => setOpen(false)}
+        className={`flex h-10 w-full items-center gap-3 rounded-lg border bg-white px-3.5 text-left outline-none transition focus-visible:border-[#F5B100] focus-visible:ring-2 focus-visible:ring-[#F5B100]/20 ${
+          open ? "border-[#F5B100] ring-2 ring-[#F5B100]/20" : "border-slate-200"
+        }`}
+      >
+        <IconCmp size={17} strokeWidth={1.5} className="shrink-0 text-slate-600" />
+        <span
+          className={`min-w-0 flex-1 truncate text-[12.5px] ${
+            value ? "text-slate-800" : "text-slate-400"
+          }`}
+        >
+          {value || placeholder}
+        </span>
+        <ChevronDown
+          size={16}
+          strokeWidth={2.2}
+          className={`shrink-0 text-slate-900 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div
+          onMouseDown={(e) => e.preventDefault()}
+          className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(15,27,43,0.18)]"
+        >
+          <ul
+            ref={listRef}
+            id={`${id}-list`}
+            role="listbox"
+            aria-labelledby={`${id}-label`}
+            className="max-h-64 space-y-1 overflow-y-auto overscroll-contain p-2 [scrollbar-width:thin]"
+          >
+            {options.map((option, i) => {
+              const selected = option === value;
+              return (
+                <li
+                  key={option}
+                  id={`${id}-${i}`}
+                  role="option"
+                  aria-selected={selected}
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => choose(option)}
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-[12.5px] leading-snug transition-colors ${
+                    i === active ? "bg-[#F5B100]/15 text-[#0F1B2B]" : "text-slate-700"
+                  } ${selected ? "font-semibold" : ""}`}
+                >
+                  <span>{option}</span>
+                  {selected && (
+                    <Check size={15} strokeWidth={2.4} className="shrink-0 text-[#7f0b18]" />
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function QuoteSection() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [equipment, setEquipment] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -51,6 +184,7 @@ export function QuoteSection() {
       await submitQuote({ ...d, place: d.location, product: d.equipment, message: d.details });
       setSent(true);
       formEl.reset();
+      setEquipment("");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -176,27 +310,15 @@ export function QuoteSection() {
                   className={qInput}
                 />
               </QField>
-              <QField label="Equipment Required" icon={Anchor}>
-                <select
-                  name="equipment"
-                  defaultValue=""
-                  className={`${qInput} cursor-pointer appearance-none text-slate-600`}
-                >
-                  <option value="" disabled>
-                    Select equipment
-                  </option>
-                  {fleetGroups.map((f) => (
-                    <option key={f.name} value={f.name}>
-                      {f.name}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  size={16}
-                  strokeWidth={2.2}
-                  className="shrink-0 text-slate-900"
-                />
-              </QField>
+              <QSelect
+                label="Equipment Required"
+                icon={Anchor}
+                name="equipment"
+                placeholder="Select equipment"
+                options={fleetGroups.map((f) => f.name)}
+                value={equipment}
+                onChange={setEquipment}
+              />
 
               <label className="block sm:col-span-2">
                 <span className="mb-1 block text-[13px] font-semibold text-[#0F1B2B]">
