@@ -142,8 +142,7 @@ export const fleetGroups = [
   { name: "Truck Mounted Sky Lift", category: "Lifts & Access", make: "CNS/PALFINGER", capacity: "10-28 Mtrs", image_file: "product_5_1_.png", description: "RV Infrastructural Private Limited offers Truck Mounted Sky Lift solutions designed for elevated access in maintenance, construction, and infrastructure projects." },
   { name: "Truck Mounted Cherry Picker Lift", category: "Lifts & Access", make: "Century Crane", capacity: "30 Mtrs", image_file: "product_10_1_.png", description: "The Truck Mounted Cherry Picker Lift is designed to provide elevated access for industrial, commercial, and infrastructure projects requiring efficient working-at-height solutions." },
   { name: "Mild Steel Hydraulic Truck Mounted Man Lift", category: "Lifts & Access", make: "Lift and Reach", capacity: "0-20 Feet", image_file: "product_8_1.png", description: "The Mild Steel Hydraulic Truck Mounted Man Lift is designed to provide elevated access for construction, industrial maintenance, and infrastructure projects." },
-  { name: "Crawler Crane", category: "Lifts & Access", make: "Trench Excavation", capacity: "50-250 Tons", image_file: "newimag.webp", description: "RV Infrastructural Private Limited offers 50 Ton to 250 Ton Free Fall Type Crawler Cranes designed for heavy-duty lifting, D-Wall construction, piling work, and deep foundation projects." },
-
+  { name: "Crawler Crane", category: "Lifts & Access", make: "Sany / XCMG", capacity: "50-250 Tons", image_file: "/12.webp", description: "RV Infrastructural Private Limited offers 50 Ton to 250 Ton Free Fall Type Crawler Cranes designed for heavy-duty lifting, D-Wall construction, piling work, and deep foundation projects." },
 ];
 
 export const featuredProducts = [
